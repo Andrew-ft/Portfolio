@@ -168,7 +168,7 @@ export default function InformationComponent() {
         <GroupTitle>Data and AI</GroupTitle>
 
         {/* Featured case study */}
-        <article className="rounded-xl border border-white/10 bg-white/[0.03] p-5 mb-10 text-left">
+        <article className="rounded-xl border border-white/10 bg-white/[0.03] p-4 mb-8 text-left">
           <h3 className="text-lg font-semibold">
             Sepsis prediction: trained at one hospital, tested at another
           </h3>
@@ -176,62 +176,54 @@ export default function InformationComponent() {
             University project, Data Mining and AI Methods
           </p>
 
-          <dl className="mt-4 space-y-3 text-sm leading-relaxed">
-            <div>
-              <dt className="font-semibold">Question</dt>
-              <dd className="opacity-70">
-                From a patient's first 12 hours in intensive care, can a model
-                predict sepsis, and does it still work at a different hospital?
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Result</dt>
-              <dd className="opacity-70">
-                Every model scored lower on hospital B. Gradient boosting held up
-                best (AUC 0.77 to 0.69) and logistic regression fell furthest
-                (0.78 to 0.60). Patients at hospital B also have fewer lab
-                readings recorded, about 15 each against 28 at A, which may be
-                part of the reason.
-              </dd>
-            </div>
-          </dl>
-
-          <div className="mt-4">
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 items-center">
+            <p className="text-sm opacity-70 leading-relaxed">
+              Can a model that predicts sepsis from a patient's first 12 hours in
+              intensive care still work at a different hospital? Every model
+              scored lower at hospital B. Gradient boosting held up best (AUC
+              0.77 to 0.69).
+            </p>
             <SepsisChart />
           </div>
 
-
-          <details className="mt-3 text-sm group">
+          <details className="mt-1 text-sm">
             <summary className="min-h-11 flex items-center cursor-pointer opacity-70 hover:opacity-100 transition-opacity duration-150">
               How it was done
             </summary>
-            <dl className="space-y-4 leading-relaxed pb-2">
-            <div>
-              <dt className="font-semibold">Data</dt>
-              <dd className="opacity-70">
-                PhysioNet/CinC Challenge 2019. After cleaning, 19,550 patients
-                from hospital A and 19,291 from hospital B. Sepsis in 6.1% of A
-                and 3.9% of B.
-              </dd>
-            </div>
-            <div>
-              <dt className="font-semibold">Method</dt>
-              <dd className="opacity-70">
-                Logistic regression, gradient boosting, random forest and KNN.
-                Split by patient so nobody is in both train and test, alarm
-                thresholds set on hospital A only, and 10 repeated splits with
-                corrected paired tests. Hospital B was used once, at the end.
-              </dd>
-            </div>
+            <dl className="space-y-3 leading-relaxed pb-2">
+              <div>
+                <dt className="font-semibold">Data</dt>
+                <dd className="opacity-70">
+                  PhysioNet/CinC Challenge 2019. After cleaning, 19,550 patients
+                  from hospital A and 19,291 from hospital B. Sepsis in 6.1% of A
+                  and 3.9% of B.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Method</dt>
+                <dd className="opacity-70">
+                  Logistic regression, gradient boosting, random forest and KNN.
+                  Split by patient so nobody is in both train and test, alarm
+                  thresholds set on hospital A only, and 10 repeated splits with
+                  corrected paired tests. Hospital B was used once, at the end.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold">Possible reason</dt>
+                <dd className="opacity-70">
+                  Patients at hospital B have fewer lab readings recorded, about
+                  15 each against 28 at A.
+                </dd>
+              </div>
             </dl>
           </details>
 
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Badge className="bg-violet-950 h-7 text-violet-300">Python</Badge>
-            <Badge className="bg-violet-950 h-7 text-violet-300">scikit-learn</Badge>
-            <Badge className="bg-violet-950 h-7 text-violet-300">pandas</Badge>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-x-5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <div className="flex flex-wrap gap-2">
+              <Badge className="bg-violet-950 h-7 text-violet-300">Python</Badge>
+              <Badge className="bg-violet-950 h-7 text-violet-300">scikit-learn</Badge>
+              <Badge className="bg-violet-950 h-7 text-violet-300">pandas</Badge>
+            </div>
             <ProjectLink
               link={{
                 label: "Code and notebook",

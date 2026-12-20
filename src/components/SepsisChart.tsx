@@ -7,9 +7,9 @@ const results = [
   { model: "KNN", a: 0.58, b: 0.55 },
 ];
 
-const CHART_HEIGHT = 160; // px of space for the bars and their value labels
+const CHART_HEIGHT = 104; // px of space for the bars and their value labels
 const SCALE = 0.86; // bar height for AUC 1.0 is CHART_HEIGHT * SCALE
-const BASE = 8 + 8 + 32; // bottom padding + gap + model label height
+const BASE = 8 + 8 + 28; // bottom padding + gap + model label height
 
 const summary =
   "AUC at hospital A and hospital B. " +
@@ -22,7 +22,7 @@ export default function SepsisChart() {
       <div
         role="img"
         aria-label={summary}
-        className="relative flex items-end justify-around gap-3 pt-2 pb-2"
+        className="relative flex items-end justify-around gap-2 pt-1 pb-2"
         style={{ height: BASE + CHART_HEIGHT + 8 }}
       >
         {/* Coin-flip line at AUC 0.5 */}
@@ -44,31 +44,31 @@ export default function SepsisChart() {
                     {bar.value.toFixed(2)}
                   </span>
                   <div
-                    className={`w-8 rounded-t ${bar.className}`}
+                    className={`w-5 rounded-t ${bar.className}`}
                     style={{ height: bar.value * CHART_HEIGHT * SCALE }}
                   />
                 </div>
               ))}
             </div>
-            <span className="text-xs opacity-70 text-center leading-tight h-8">
+            <span className="text-xs opacity-70 text-center leading-tight h-7">
               {r.model}
             </span>
           </div>
         ))}
       </div>
 
-      <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs opacity-70 pt-2">
+      <figcaption className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs opacity-70 pt-1">
         <span className="flex items-center gap-2">
           <span className="inline-block w-4 border-t border-dashed border-white/50" />
-          Coin flip, 0.5
+          0.5 = coin flip
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block h-3 w-3 rounded-sm bg-violet-500" />
-          Hospital A, where the models were trained and tested
+          Hospital A
         </span>
         <span className="flex items-center gap-2">
           <span className="inline-block h-3 w-3 rounded-sm bg-zinc-500" />
-          Hospital B, tested once at the end
+          Hospital B
         </span>
       </figcaption>
     </figure>
