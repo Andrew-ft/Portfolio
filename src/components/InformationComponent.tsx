@@ -4,7 +4,6 @@ import { FaGithub } from "react-icons/fa";
 import { MdOpenInNew } from "react-icons/md";
 import GW from "./../assets/GW.jpeg";
 import NU from "./../assets/NU.jpeg";
-import candidViewShot from "./../assets/candidview.jpg";
 import SepsisChart from "./SepsisChart";
 
 // Skills. Data and AI comes first and carries the accent colour.
@@ -37,6 +36,17 @@ const webProjects: {
   technologies: string[];
   links: Link[];
 }[] = [
+  {
+    title: "CandidView",
+    role: "Team project, Northumbria Claude Builder Club Hackathon",
+    description:
+      "CV screening that sorts candidates, explains every ranking and leaves the decision to a person. I built most of the application with Claude Code and was one of the presenters.",
+    technologies: ["Next.js", "Prisma", "PostgreSQL", "Claude API"],
+    links: [
+      { label: "Code", href: "https://github.com/Andrew-ft/candid-view", kind: "code" },
+      { label: "Live demo", href: "https://candid-view.vercel.app/", kind: "live" },
+    ],
+  },
   {
     title: "CoreFitness",
     role: "Full stack developer",
@@ -158,7 +168,7 @@ export default function InformationComponent() {
         <GroupTitle>Data and AI</GroupTitle>
 
         {/* Featured case study */}
-        <article className="rounded-xl border border-white/10 bg-white/[0.03] p-5 mb-6 text-left">
+        <article className="rounded-xl border border-white/10 bg-white/[0.03] p-5 mb-10 text-left">
           <h3 className="text-lg font-semibold">
             Sepsis prediction: trained at one hospital, tested at another
           </h3>
@@ -166,7 +176,7 @@ export default function InformationComponent() {
             University project, Data Mining and AI Methods
           </p>
 
-          <dl className="mt-5 space-y-4 text-sm leading-relaxed">
+          <dl className="mt-4 space-y-3 text-sm leading-relaxed">
             <div>
               <dt className="font-semibold">Question</dt>
               <dd className="opacity-70">
@@ -174,6 +184,28 @@ export default function InformationComponent() {
                 predict sepsis, and does it still work at a different hospital?
               </dd>
             </div>
+            <div>
+              <dt className="font-semibold">Result</dt>
+              <dd className="opacity-70">
+                Every model scored lower on hospital B. Gradient boosting held up
+                best (AUC 0.77 to 0.69) and logistic regression fell furthest
+                (0.78 to 0.60). Patients at hospital B also have fewer lab
+                readings recorded, about 15 each against 28 at A, which may be
+                part of the reason.
+              </dd>
+            </div>
+          </dl>
+
+          <div className="mt-4">
+            <SepsisChart />
+          </div>
+
+
+          <details className="mt-3 text-sm group">
+            <summary className="min-h-11 flex items-center cursor-pointer opacity-70 hover:opacity-100 transition-opacity duration-150">
+              How it was done
+            </summary>
+            <dl className="space-y-4 leading-relaxed pb-2">
             <div>
               <dt className="font-semibold">Data</dt>
               <dd className="opacity-70">
@@ -191,23 +223,10 @@ export default function InformationComponent() {
                 corrected paired tests. Hospital B was used once, at the end.
               </dd>
             </div>
-            <div>
-              <dt className="font-semibold">Result</dt>
-              <dd className="opacity-70">
-                Every model scored lower on hospital B. Gradient boosting held up
-                best (AUC 0.77 to 0.69) and logistic regression fell furthest
-                (0.78 to 0.60). Patients at hospital B also have fewer lab
-                readings recorded, about 15 each against 28 at A, which may be
-                part of the reason.
-              </dd>
-            </div>
-          </dl>
+            </dl>
+          </details>
 
-          <div className="mt-6">
-            <SepsisChart />
-          </div>
-
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <Badge className="bg-violet-950 h-7 text-violet-300">Python</Badge>
             <Badge className="bg-violet-950 h-7 text-violet-300">scikit-learn</Badge>
             <Badge className="bg-violet-950 h-7 text-violet-300">pandas</Badge>
@@ -223,40 +242,8 @@ export default function InformationComponent() {
           </div>
         </article>
 
-        {/* CandidView */}
-        <article className="rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden mb-10 text-left">
-          <img
-            src={candidViewShot}
-            alt="The CandidView home page: Sort and explain. Humans decide."
-            className="w-full h-auto"
-            loading="lazy"
-          />
-          <div className="p-5">
-            <h3 className="text-lg font-semibold">CandidView</h3>
-            <p className="text-sm opacity-60 mt-1">
-              Team project, Northumbria Claude Builder Club Hackathon
-            </p>
-            <p className="text-sm opacity-70 mt-4 leading-relaxed">
-              CV screening that sorts candidates, explains every ranking, and
-              leaves the decision to a person. I built most of the application
-              with Claude Code and was one of the presenters at the hackathon.
-            </p>
-            <div className="mt-4">
-              <Tags items={["Next.js", "Prisma", "PostgreSQL", "Claude API"]} />
-            </div>
-            <div className="mt-2 flex flex-wrap gap-x-5">
-              <ProjectLink
-                link={{ label: "Code", href: "https://github.com/Andrew-ft/candid-view", kind: "code" }}
-              />
-              <ProjectLink
-                link={{ label: "Live demo", href: "https://candid-view.vercel.app/", kind: "live" }}
-              />
-            </div>
-          </div>
-        </article>
-
         <GroupTitle>Web and apps</GroupTitle>
-        <div className="space-y-8">
+        <div className="space-y-6">
           {webProjects.map((project) => (
             <div key={project.title} className="flex flex-row items-stretch gap-5 text-left">
               <div className="w-0.5 bg-gray-500/30 rounded shrink-0"></div>
