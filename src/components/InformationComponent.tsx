@@ -40,7 +40,7 @@ const webProjects: {
     title: "CandidView",
     role: "Team project, Northumbria Claude Builder Club Hackathon",
     description:
-      "CV screening that sorts candidates, explains every ranking and leaves the decision to a person. I built most of the application with Claude Code and was one of the presenters.",
+      "CV screening that sorts candidates, explains every ranking and leaves the decision to a person. I built most of the application with Claude Code.",
     technologies: ["Next.js", "Prisma", "PostgreSQL", "Claude API"],
     links: [
       { label: "Code", href: "https://github.com/Andrew-ft/candid-view", kind: "code" },
@@ -90,7 +90,7 @@ const webProjects: {
 const activities = [
   { title: "Tech Lead, AWS Northumbria", detail: "Appointed December 2026" },
   { title: "DurHack 2026", detail: "Hackathon participant" },
-  { title: "Claude Builder Club Hackathon, Northumbria", detail: "Presented CandidView" },
+  { title: "Claude Builder Club Hackathon, Northumbria", detail: "Hackathon participant" },
   { title: "President, Basketball Club", detail: "University of Information Technology" },
 ];
 
